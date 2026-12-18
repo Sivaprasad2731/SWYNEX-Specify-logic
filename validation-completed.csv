@@ -1,0 +1,4 @@
+"test_id,test_case,expected,observed,pass_fail,evidence"
+"T01,""Normal input (reset=0, enable=1, input_a=1, input_b=1)"",1,1,PASS,""Matches practice-data.csv row T08; verified via Python check (truth_table.csv)"""
+"T02,""Missing or empty input (reset=0, enable=1, input_a=1, input_b=<empty>)"",""INVALID_INPUT (flag missing value; do not silently substitute 0/1)"",""INVALID_INPUT (missing input_b)"",PASS,""Synthetic edge case; Python validation flagged missing input_b without imputing a value"""
+"T03,""Constraint violation (reset=0, enable=1, input_a=2, input_b=1; violates 1-bit binary {0,1} rule)"",""CONSTRAINT_VIOLATION (reject non-binary input_a=2)"",""CONSTRAINT_VIOLATION (input_a=2 not in {0,1})"",PASS,""Synthetic edge case; Python validation rejected input_a=2 as outside {0,1}"""
